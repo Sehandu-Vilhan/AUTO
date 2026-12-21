@@ -17,8 +17,8 @@ jobs:
 
       - name: Generate random commits
         run: |
-        git config user.name "Sehandu-Vilhan"
-        git config user.email "sehanduvilhan714@gmail.com"
+          git config user.name "Sehandu-Vilhan"
+          git config user.email "sehanduvilhan714@gmail.com"
 
           COUNT=$((RANDOM % 25 + 5))
 
