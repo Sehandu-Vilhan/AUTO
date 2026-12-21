@@ -17,16 +17,4 @@ jobs:
 
       - name: Generate random commits
         shell: bash
-        run: |
-          git config user.name "Sehandu-Vilhan"
-          git config user.email "sehanduvilhan714@gmail.com"
-
-          COUNT=$((RANDOM % 25 + 5))
-
-          for i in $(seq 1 "$COUNT"); do
-            echo "$(date +%s%N) $RANDOM" >> activity.txt
-            git add activity.txt
-            git commit -m "Update activity $i"
-          done
-
-          git push
+        run: 'git config user.name "Sehandu-Vilhan" && git config user.email "sehanduvilhan714@gmail.com" && COUNT=$((RANDOM % 25 + 5)) && for i in $(seq 1 "$COUNT"); do echo "$(date +%s%N) $RANDOM" >> activity.txt && git add activity.txt && git commit -m "Update activity $i" || exit 1; done && git push'
